@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميدياشير - منصة التواصل</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="header">
+  <div class="logo">م</div>
+
+  <div class="search-box">
+    <span class="sicon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </span>
+    <input id="searchInput" type="text" placeholder="بحث في ميدياشير">
+  </div>
+
+  <nav class="header-center">
+    <button class="nav-tab active" title="الرئيسية">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 10h3v10h5v-6h4v6h5V10h3L12 2z"/></svg>
+    </button>
+    <button class="nav-tab" title="الفيديوهات">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
+    </button>
+    <button class="nav-tab" title="المجموعات">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M15.5 14c2.6.3 4.5 2 4.5 5"/></svg>
+    </button>
+  </nav>
+
+  <div class="header-right">
+    <button class="icon-btn" id="themeBtn" title="الوضع الداكن">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg>
+    </button>
+    <button class="icon-btn" title="الرسائل" id="msgBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.6 8.6 0 01-3.8-.9L3 21l1.9-4.7A8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/></svg>
+    </button>
+    <button class="icon-btn" title="الإشعارات">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+      <span class="badge">3</span>
+    </button>
+    <button class="avatar" id="userBtn" title="حسابي">ز</button>
+  </div>
+</header>
+
+<!-- ==================== LAYOUT ==================== -->
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-left">
+    <button class="side-item" data-nav="profile">
+      <span class="avatar sm" style="background:linear-gradient(135deg,#1877f2,#7b2ff7)">ز</span>
+      <span id="sideUserName">زيارة</span>
+    </button>
+    <button class="side-item" data-nav="friends">
+      <span class="ico" style="background:#e7f3ff;color:#1877f2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M17 11h4M19 9v4"/></svg>
+      </span>
+      <span>الأصدقاء</span>
+    </button>
+    <button class="side-item" data-nav="saved">
+      <span class="ico" style="background:#f0e6ff;color:#7b2ff7">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
+      </span>
+      <span>المحفوظات</span>
+    </button>
+    <button class="side-item" data-nav="groups">
+      <span class="ico" style="background:#e6f7ee;color:#00a400">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/></svg>
+      </span>
+      <span>المجموعات</span>
+    </button>
+    <button class="side-item" data-nav="video">
+      <span class="ico" style="background:#ffe6e6;color:#e41e3f">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
+      </span>
+      <span>الفيديوهات</span>
+    </button>
+    <button class="side-item" data-nav="market">
+      <span class="ico" style="background:#fff3e0;color:#f7b928">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v11H3z"/><path d="M8 20v-6h8v6"/></svg>
+      </span>
+      <span>السوق</span>
+    </button>
+
+    <div class="side-divider"></div>
+
+    <div class="r-title">مجموعاتك</div>
+    <button class="side-item">
+      <span class="ico" style="background:linear-gradient(135deg,#1877f2,#0a4fb5);color:#fff;font-size:13px;font-weight:700">م</span>
+      <span>مطورو الويب</span>
+    </button>
+    <button class="side-item">
+      <span class="ico" style="background:linear-gradient(135deg,#00a400,#007a00);color:#fff;font-size:13px;font-weight:700">ع</span>
+      <span>عالم التصميم</span>
+    </button>
+
+    <div class="side-divider"></div>
+    <button class="side-item" id="adminBtn" style="display:none">
+      <span class="ico" style="background:#ffe6e6;color:#e41e3f">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 1-4.5 4.3L18 20l-6-3-6 3 1.5-6.7L3 9l6-1 3-6z"/></svg>
+      </span>
+      <span>لوحة التحكم</span>
+    </button>
+  </aside>
+
+  <!-- MAIN FEED -->
+  <main class="feed" id="feed">
+
+    <!-- STORIES -->
+    <div class="stories">
+      <div class="story add" id="addStory">
+        <div class="top">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1877f2,#7b2ff7);color:#fff;font-size:36px;font-weight:800">+</div>
+        </div>
+        <div class="bottom">
+          <div class="plus">+</div>
+          <div class="lbl">إنشاء قصة</div>
+        </div>
+      </div>
+      <div class="story">
+        <div class="story-av">أ</div>
+        <img class="story-img" src="https://picsum.photos/seed/story1/220/380" alt="story">
+        <div class="story-name">أحمد علي</div>
+      </div>
+      <div class="story">
+        <div class="story-av" style="background:#e41e3f">س</div>
+        <img class="story-img" src="https://picsum.photos/seed/story2/220/380" alt="story">
+        <div class="story-name">سارة محمد</div>
+      </div>
+      <div class="story">
+        <div class="story-av" style="background:#00a400">م</div>
+        <img class="story-img" src="https://picsum.photos/seed/story3/220/380" alt="story">
+        <div class="story-name">محمود حسن</div>
+      </div>
+      <div class="story">
+        <div class="story-av" style="background:#f7b928">ن</div>
+        <img class="story-img" src="https://picsum.photos/seed/story4/220/380" alt="story">
+        <div class="story-name">نورا إبراهيم</div>
+      </div>
+    </div>
+
+    <!-- COMPOSER (admin only) -->
+    <div class="composer" id="composer" style="display:none">
+      <div class="composer-top">
+        <div class="avatar" id="composerAvatar">أ</div>
+        <input class="composer-input" id="composerInput" placeholder="بماذا تفكر؟" readonly>
+      </div>
+      <div class="composer-actions">
+        <button class="composer-action" id="photoBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00a400" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5" fill="#00a400"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>صورة</span>
+        </button>
+        <button class="composer-action" id="videoBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e41e3f" stroke-width="2"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-3v10l-6-3" fill="#e41e3f"/></svg>
+          <span>فيديو</span>
+        </button>
+        <button class="composer-action" id="liveBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f7b928" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 000 12.8M18.4 5.6a9 9 0 010 12.8"/></svg>
+          <span>بث مباشر</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- POSTS -->
+    <div id="postsContainer"></div>
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right">
+    <div class="r-title">جهات الاتصال</div>
+    <div id="contactsList"></div>
+
+    <div class="side-divider"></div>
+    <div class="r-title">الأكثر تداولاً</div>
+    <div class="trend-item"><div class="t">#تطوير_الويب</div><div class="m">12.4 ألف منشور</div></div>
+    <div class="trend-item"><div class="t">#الذكاء_الاصطناعي</div><div class="m">8.1 ألف منشور</div></div>
+    <div class="trend-item"><div class="t">#تصميم_الواجهات</div><div class="m">5.7 ألف منشور</div></div>
+  </aside>
+
+</div>
+
+<!-- ==================== CHAT ==================== -->
+<button class="chat-toggle" id="chatToggle" title="الشات الجماعي">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.6 8.6 0 01-3.8-.9L3 21l1.9-4.7A8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/></svg>
+  <span class="badge" id="chatBadge" style="display:none">0</span>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="ct">الشات الجماعي</div>
+    <button class="icon-btn" id="chatClose" style="width:32px;height:32px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="اكتب رسالة...">
+    <button class="chat-send" id="chatSend">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== AUTH MODAL ==================== -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="authTitle">تسجيل الدخول</h2>
+      <button class="modal-close" id="authClose">&times;</button>
+    </div>
+    <div class="msg" id="authMsg"></div>
+    <div class="field">
+      <label>اسم المستخدم</label>
+      <input id="authUser" placeholder="أدخل اسم المستخدم" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input id="authPass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+    </div>
+    <button class="btn btn-blue" id="authSubmit">دخول</button>
+    <div class="switch-line">
+      <span id="authSwitch">إنشاء حساب جديد</span>
+    </div>
+    <div style="margin-top:14px;padding:10px;background:var(--hover);border-radius:8px;font-size:12px;color:var(--text-2);text-align:center">
+      دخول سريع كأدمن: <b>admin</b> / <b>123456</b>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CREATE POST MODAL ==================== -->
+<div class="modal-bg" id="postModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>إنشاء منشور</h2>
+      <button class="modal-close" id="postClose">&times;</button>
+    </div>
+    <div class="msg" id="postMsg"></div>
+    <div class="field">
+      <label>محتوى المنشور</label>
+      <textarea id="postText" rows="4" placeholder="بماذا تفكر؟"></textarea>
+    </div>
+    <div class="field">
+      <label>إرفاق وسائط (صورة أو فيديو)</label>
+      <input type="file" id="postFile" accept="image/*,video/*">
+    </div>
+    <div class="upload-preview" id="uploadPreview"></div>
+    <button class="btn btn-blue" id="postSubmit" style="margin-top:14px">نشر</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
