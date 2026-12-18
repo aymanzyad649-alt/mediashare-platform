@@ -1299,7 +1299,11 @@
       btn.textContent = label;
       $('#authForm').reset();
       setMsg(msg, '', '');
+      /* بداية عدّاد الإشعارات من لحظة الدخول حتى لا تظهر نشاطات قديمة كغير مقروءة */
+      try { LS.set(KEYS.seen, Date.now()); } catch (e) {}
       closeModal('#authModal');
+      updateBadges();
+      if (state.view === 'notifications') renderView();
       toast(mode === 'signup'
         ? ('تم إنشاء الحساب، أهلاً ' + firstName(u.name) + '!')
         : 'تم تسجيل الدخول بنجاح.');

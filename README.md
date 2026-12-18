@@ -57,11 +57,12 @@ node server-static.js
 ├── app.js                منطق الواجهة والتنقل والنوافذ والدردشة ولوحة التحكم
 ├── store.js              طبقة البيانات: LocalStore + CloudStore (Supabase)
 ├── config.js             إعدادات الموقع ومفاتيح Supabase
-├── server-static.js      خادم محلي بسيط للمعاينة
 ├── supabase/
 │   └── schema.sql        مخطط قاعدة البيانات + سياسات RLS + التخزين + الريل تايم
-└── deploy/               نسخة جاهزة للنشر على GitHub Pages (نفس ملفات الواجهة)
+└── server-static.js      خادم محلي بسيط للمعاينة
 ```
+
+> هذا المستودع (`mediashare-platform`) هو نفسه مجلد النشر الجاهز: كل الملفات في الجذر مباشرة، ويمكن تشغيله محلياً عبر `node server-static.js`.
 
 ---
 
@@ -96,12 +97,13 @@ update public.profiles set role = 'admin' where username = 'اسم_المستخ�
 
 ## النشر على GitHub Pages
 
-مجلد `deploy/` يحتوي نسخة الواجهة الجاهزة للنشر (ملفات ثابتة بالكامل، ومسارات نسبية وروابط هاش، لذلك تعمل من أي مسار فرعي مثل `/mediashare-platform/`):
+هذا المستودع يحتوي نسخة الواجهة الجاهزة للنشر (ملفات ثابتة بالكامل، ومسارات نسبية وروابط هاش، لذلك تعمل من أي مسار فرعي مثل `/mediashare-platform/`):
 
 - الرابط: `https://aymanzyad649-alt.github.io/mediashare-platform/`
 - المستودع: `https://github.com/aymanzyad649-alt/mediashare-platform`
+- مصدر المشروع الكامل (مع مجلد `deploy/`): نفس الملفات في المستودع المحلي للمشروع.
 
-لأي تعديل لاحق: انسخ `index.html` و `styles.css` و `app.js` و `store.js` و `config.js` (و `supabase/schema.sql` و `README.md`) إلى `deploy/` ثم اعمل commit و push من داخل `deploy/`.
+لأي تعديل لاحق: عدّل الملفات هنا مباشرة أو انسخها من المشروع الأم ثم اعمل commit و push إلى الفرع `main`.
 
 ---
 
