@@ -1,260 +1,374 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ميدياشير - منصة التواصل</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ميدياشير — مساحة عربية لمشاركة الأفكار والصور والفيديو مع المجتمع.">
+  <meta name="theme-color" content="#ffffff">
+  <title>الرئيسية · ميدياشير</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230E5B4B'/%3E%3Cpath d='M11 28V13.5L20 22l9-8.5V28' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var p = localStorage.getItem('ms2_theme_pref');
+        if (!p) {
+          var o = JSON.parse(localStorage.getItem('ms2_theme') || 'null');
+          p = o === 'dark' ? 'dark' : 'light';
+        }
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = (p === 'system' ? (d ? 'dark' : 'light') : (p === 'dark' ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- ==================== HEADER ==================== -->
-<header class="header">
-  <div class="logo">م</div>
+<a class="skip-link" href="#mainContent">تخطي إلى المحتوى</a>
 
-  <div class="search-box">
-    <span class="sicon">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    </span>
-    <input id="searchInput" type="text" placeholder="بحث في ميدياشير">
-  </div>
+<!-- ============ SVG SPRITE ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4-7 4V4.5a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5c.3-3.2 2.8-5 6.2-5s5.9 1.8 6.2 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.8 14.6c2.5.2 4.2 1.8 4.5 4.9"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2a2 2 0 1 1-4 0V21a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 2.9 14H2.7a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1A1.7 1.7 0 0 0 10 3.9V3.7a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1h.2a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="m21 15-4.5-4.5L6 20"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 10 5.5-3v10L16 14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.7C19.5 15.9 12 20.5 12 20.5Z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 11.5a8.3 8.3 0 0 1-9 8.3 8.8 8.8 0 0 1-3.8-.9L3 21l1.9-4.7A8.3 8.3 0 0 1 12 3a8.3 8.3 0 0 1 9 8.5Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m8 7 4-4 4 4"/><path d="M12 3v13"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 6.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-4.9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4"/><path d="M19 12H9"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.7A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.8 3.7M6.3 7.2A16.6 16.6 0 0 0 2.5 12S6 18.5 12 18.5c1.2 0 2.4-.2 3.4-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 7-8"/><path d="M14 7h6v6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+</svg>
 
-  <nav class="header-center">
-    <button class="nav-tab active" title="الرئيسية">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 10h3v10h5v-6h4v6h5V10h3L12 2z"/></svg>
-    </button>
-    <button class="nav-tab" title="الفيديوهات">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
-    </button>
-    <button class="nav-tab" title="المجموعات">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M15.5 14c2.6.3 4.5 2 4.5 5"/></svg>
-    </button>
-  </nav>
+<!-- ============ HEADER ============ -->
+<header class="app-header">
+  <div class="header-inner">
+    <a class="brand" href="#/" aria-label="ميدياشير — الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="36" height="36"><rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor"/><path d="M11 28V13.5L20 22l9-8.5V28" fill="none" stroke="var(--on-brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">ميدياشير</span>
+        <span class="brand-sub">مساحة للمشاركة</span>
+      </span>
+    </a>
 
-  <div class="header-right">
-    <button class="icon-btn" id="themeBtn" title="الوضع الداكن">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg>
-    </button>
-    <button class="icon-btn" title="الرسائل" id="msgBtn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.6 8.6 0 01-3.8-.9L3 21l1.9-4.7A8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/></svg>
-    </button>
-    <button class="icon-btn" title="الإشعارات">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
-      <span class="badge">3</span>
-    </button>
-    <button class="avatar" id="userBtn" title="حسابي">ز</button>
+    <div class="search-box" role="search">
+      <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+      <input id="searchInput" type="search" placeholder="ابحث في المنشورات والأعضاء..." aria-label="بحث" autocomplete="off">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      <button class="search-clear" id="searchClear" type="button" aria-label="مسح البحث" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+
+    <nav class="header-nav" aria-label="التنقل الرئيسي">
+      <a class="header-nav-item" href="#/" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>الرئيسية</span></a>
+      <a class="header-nav-item" href="#/explore" data-nav="explore"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg><span>استكشاف</span></a>
+      <a class="header-nav-item" href="#/saved" data-nav="saved"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span>المحفوظات</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="mode-pill" id="modePill" type="button" title="حالة الاتصال">
+        <span class="mode-pill__dot"></span><span id="modeText">تجريبي</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل المظهر" title="تبديل المظهر"></button>
+      <button class="icon-btn" id="notifBtn" type="button" aria-label="الإشعارات" title="الإشعارات">
+        <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+        <span class="badge" id="notifBadge" hidden>0</span>
+      </button>
+      <div class="user-menu-wrap">
+        <button class="avatar-btn" id="userBtn" type="button" aria-label="قائمة الحساب" aria-haspopup="menu" aria-expanded="false">
+          <span id="headerAvatar"></span>
+        </button>
+        <div class="menu-pop user-menu" id="userMenu" role="menu">
+          <div class="user-menu__head">
+            <span class="avatar avatar--sm" id="menuAvatar"></span>
+            <div class="user-menu__meta"><strong id="menuName"></strong><span id="menuHandle"></span></div>
+          </div>
+          <a class="menu-item" href="#/profile" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>ملفي الشخصي</a>
+          <a class="menu-item" href="#/settings" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>الإعدادات</a>
+          <button class="menu-item" id="menuAdminBtn" type="button" role="menuitem" hidden><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>لوحة التحكم</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item menu-item--danger" id="menuLogout" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>تسجيل الخروج</button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<!-- ==================== LAYOUT ==================== -->
-<div class="layout">
+<!-- ============ LAYOUT ============ -->
+<div class="app-layout">
 
-  <!-- LEFT SIDEBAR -->
-  <aside class="sidebar-left">
-    <button class="side-item" data-nav="profile">
-      <span class="avatar sm" style="background:linear-gradient(135deg,#1877f2,#7b2ff7)">ز</span>
-      <span id="sideUserName">زيارة</span>
-    </button>
-    <button class="side-item" data-nav="friends">
-      <span class="ico" style="background:#e7f3ff;color:#1877f2">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M17 11h4M19 9v4"/></svg>
-      </span>
-      <span>الأصدقاء</span>
-    </button>
-    <button class="side-item" data-nav="saved">
-      <span class="ico" style="background:#f0e6ff;color:#7b2ff7">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
-      </span>
-      <span>المحفوظات</span>
-    </button>
-    <button class="side-item" data-nav="groups">
-      <span class="ico" style="background:#e6f7ee;color:#00a400">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/></svg>
-      </span>
-      <span>المجموعات</span>
-    </button>
-    <button class="side-item" data-nav="video">
-      <span class="ico" style="background:#ffe6e6;color:#e41e3f">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
-      </span>
-      <span>الفيديوهات</span>
-    </button>
-    <button class="side-item" data-nav="market">
-      <span class="ico" style="background:#fff3e0;color:#f7b928">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v11H3z"/><path d="M8 20v-6h8v6"/></svg>
-      </span>
-      <span>السوق</span>
-    </button>
+  <!-- NAV SIDEBAR (right / start) -->
+  <aside class="sidebar sidebar--nav">
+    <nav class="side-card nav-list" aria-label="أقسام المنصة">
+      <a class="nav-item" href="#/" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>الرئيسية</span></a>
+      <a class="nav-item" href="#/explore" data-nav="explore"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg><span>استكشاف</span></a>
+      <a class="nav-item" href="#/notifications" data-nav="notifications">
+        <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>الإشعارات</span>
+        <span class="nav-badge" id="sideNotifBadge" hidden>0</span>
+      </a>
+      <button class="nav-item" id="sideChatBtn" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-comment"></use></svg><span>الدردشة العامة</span>
+        <span class="nav-badge" id="sideChatBadge" hidden>0</span>
+      </button>
+      <a class="nav-item" href="#/saved" data-nav="saved"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span>المحفوظات</span></a>
+      <a class="nav-item" href="#/profile" data-nav="profile"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span>ملفي الشخصي</span></a>
+      <a class="nav-item" href="#/settings" data-nav="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg><span>الإعدادات</span></a>
+      <button class="nav-item" id="adminBtn" type="button" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span>لوحة التحكم</span>
+      </button>
+    </nav>
 
-    <div class="side-divider"></div>
+    <div class="side-card local-note" id="localNote">
+      <div class="local-note__head">
+        <span class="local-note__ico"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
+        <div><strong>وضع تجريبي محلي</strong><p>البيانات محفوظة على هذا الجهاز فقط.</p></div>
+      </div>
+      <button class="btn btn-ghost btn-sm btn-block" id="setupOpen" type="button">تفعيل المزامنة السحابية</button>
+    </div>
 
-    <div class="r-title">مجموعاتك</div>
-    <button class="side-item">
-      <span class="ico" style="background:linear-gradient(135deg,#1877f2,#0a4fb5);color:#fff;font-size:13px;font-weight:700">م</span>
-      <span>مطورو الويب</span>
-    </button>
-    <button class="side-item">
-      <span class="ico" style="background:linear-gradient(135deg,#00a400,#007a00);color:#fff;font-size:13px;font-weight:700">ع</span>
-      <span>عالم التصميم</span>
-    </button>
-
-    <div class="side-divider"></div>
-    <button class="side-item" id="adminBtn" style="display:none">
-      <span class="ico" style="background:#ffe6e6;color:#e41e3f">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 1-4.5 4.3L18 20l-6-3-6 3 1.5-6.7L3 9l6-1 3-6z"/></svg>
-      </span>
-      <span>لوحة التحكم</span>
-    </button>
+    <div class="side-card side-account" id="sideAccount"></div>
   </aside>
 
-  <!-- MAIN FEED -->
-  <main class="feed" id="feed">
-
-    <!-- STORIES -->
-    <div class="stories">
-      <div class="story add" id="addStory">
-        <div class="top">
-          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1877f2,#7b2ff7);color:#fff;font-size:36px;font-weight:800">+</div>
-        </div>
-        <div class="bottom">
-          <div class="plus">+</div>
-          <div class="lbl">إنشاء قصة</div>
-        </div>
-      </div>
-      <div class="story">
-        <div class="story-av">أ</div>
-        <img class="story-img" src="https://picsum.photos/seed/story1/220/380" alt="story">
-        <div class="story-name">أحمد علي</div>
-      </div>
-      <div class="story">
-        <div class="story-av" style="background:#e41e3f">س</div>
-        <img class="story-img" src="https://picsum.photos/seed/story2/220/380" alt="story">
-        <div class="story-name">سارة محمد</div>
-      </div>
-      <div class="story">
-        <div class="story-av" style="background:#00a400">م</div>
-        <img class="story-img" src="https://picsum.photos/seed/story3/220/380" alt="story">
-        <div class="story-name">محمود حسن</div>
-      </div>
-      <div class="story">
-        <div class="story-av" style="background:#f7b928">ن</div>
-        <img class="story-img" src="https://picsum.photos/seed/story4/220/380" alt="story">
-        <div class="story-name">نورا إبراهيم</div>
-      </div>
-    </div>
-
-    <!-- COMPOSER (admin only) -->
-    <div class="composer" id="composer" style="display:none">
-      <div class="composer-top">
-        <div class="avatar" id="composerAvatar">أ</div>
-        <input class="composer-input" id="composerInput" placeholder="بماذا تفكر؟" readonly>
-      </div>
-      <div class="composer-actions">
-        <button class="composer-action" id="photoBtn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00a400" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5" fill="#00a400"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>صورة</span>
-        </button>
-        <button class="composer-action" id="videoBtn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e41e3f" stroke-width="2"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-3v10l-6-3" fill="#e41e3f"/></svg>
-          <span>فيديو</span>
-        </button>
-        <button class="composer-action" id="liveBtn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f7b928" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 000 12.8M18.4 5.6a9 9 0 010 12.8"/></svg>
-          <span>بث مباشر</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- POSTS -->
-    <div id="postsContainer"></div>
-
+  <!-- MAIN -->
+  <main class="main" id="mainContent" tabindex="-1">
+    <div id="viewRoot" class="view-root"></div>
   </main>
 
-  <!-- RIGHT SIDEBAR -->
-  <aside class="sidebar-right">
-    <div class="r-title">جهات الاتصال</div>
-    <div id="contactsList"></div>
+  <!-- CONTEXT SIDEBAR (left / end) -->
+  <aside class="sidebar sidebar--aside">
+    <section class="panel">
+      <div class="panel__head"><h2>أعضاء نشطون</h2><span class="panel__count" id="membersCount">0</span></div>
+      <div id="contactsList" class="member-list"></div>
+    </section>
 
-    <div class="side-divider"></div>
-    <div class="r-title">الأكثر تداولاً</div>
-    <div class="trend-item"><div class="t">#تطوير_الويب</div><div class="m">12.4 ألف منشور</div></div>
-    <div class="trend-item"><div class="t">#الذكاء_الاصطناعي</div><div class="m">8.1 ألف منشور</div></div>
-    <div class="trend-item"><div class="t">#تصميم_الواجهات</div><div class="m">5.7 ألف منشور</div></div>
+    <section class="panel">
+      <div class="panel__head"><h2>الأكثر تفاعلاً</h2><svg class="icon panel__head-ico" aria-hidden="true"><use href="#i-trending"></use></svg></div>
+      <div id="trendsList" class="trend-list"></div>
+    </section>
+
+    <section class="panel panel--about">
+      <h2>عن ميدياشير</h2>
+      <p>مساحة عربية لمشاركة الأفكار والصور والفيديو مع مجتمعك، بعيداً عن الضجيج.</p>
+      <div class="about-stats">
+        <div><strong id="statPosts">0</strong><span>منشور</span></div>
+        <div><strong id="statMembers">0</strong><span>عضو</span></div>
+      </div>
+      <button class="link-btn" id="aboutSetupBtn" type="button">كيف يعمل الاتصال؟</button>
+    </section>
   </aside>
-
 </div>
 
-<!-- ==================== CHAT ==================== -->
-<button class="chat-toggle" id="chatToggle" title="الشات الجماعي">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.6 8.6 0 01-3.8-.9L3 21l1.9-4.7A8.4 8.4 0 0112 3a8.4 8.4 0 019 8.5z"/></svg>
-  <span class="badge" id="chatBadge" style="display:none">0</span>
+<!-- ============ MOBILE BOTTOM NAV ============ -->
+<nav class="bottom-nav" aria-label="التنقل السريع">
+  <a href="#/" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>الرئيسية</span></a>
+  <a href="#/explore" data-nav="explore"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg><span>استكشاف</span></a>
+  <a href="#/notifications" data-nav="notifications"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>الإشعارات</span></a>
+  <a href="#/saved" data-nav="saved"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span>المحفوظات</span></a>
+  <a href="#/profile" data-nav="profile"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span>حسابي</span></a>
+</nav>
+
+<!-- ============ CHAT ============ -->
+<button class="chat-fab" id="chatToggle" type="button" aria-label="فتح الدردشة العامة">
+  <svg class="icon" aria-hidden="true"><use href="#i-comment"></use></svg>
+  <span class="chat-fab__label">الدردشة العامة</span>
+  <span class="badge chat-fab__badge" id="chatBadge" hidden>0</span>
 </button>
 
-<div class="chat-panel" id="chatPanel">
-  <div class="chat-head">
-    <div class="ct">الشات الجماعي</div>
-    <button class="icon-btn" id="chatClose" style="width:32px;height:32px">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-  </div>
+<section class="chat-panel" id="chatPanel" aria-label="الدردشة العامة" aria-hidden="true">
+  <header class="chat-head">
+    <div class="chat-head__main">
+      <span class="chat-head__icon"><svg class="icon" aria-hidden="true"><use href="#i-comment"></use></svg></span>
+      <div><strong>الدردشة العامة</strong><span>غرفة النقاش المجتمعية</span></div>
+    </div>
+    <button class="icon-btn icon-btn--sm" id="chatClose" type="button" aria-label="إغلاق الدردشة"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+  </header>
   <div class="chat-msgs" id="chatMsgs"></div>
-  <div class="chat-input">
-    <input id="chatInput" placeholder="اكتب رسالة...">
-    <button class="chat-send" id="chatSend">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
-    </button>
+  <form class="chat-input" id="chatForm">
+    <input id="chatInput" type="text" placeholder="اكتب رسالة..." maxlength="500" autocomplete="off" aria-label="رسالة">
+    <button class="chat-send" id="chatSend" type="submit" aria-label="إرسال"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></button>
+  </form>
+</section>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-bg" id="authModal" aria-hidden="true">
+  <div class="modal modal--auth" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-x" id="authClose" type="button" aria-label="إغلاق"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <div class="auth-head">
+      <span class="brand-mark brand-mark--sm" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40"><rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor"/><path d="M11 28V13.5L20 22l9-8.5V28" fill="none" stroke="var(--on-brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h2 id="authTitle">مرحباً بعودتك</h2>
+      <p id="authSub">سجّل الدخول لمتابعة مجتمع ميدياشير</p>
+    </div>
+    <div class="segmented" role="tablist" aria-label="نوع الحساب">
+      <button class="segmented__btn is-active" type="button" data-auth-mode="signin" role="tab" aria-selected="true">تسجيل الدخول</button>
+      <button class="segmented__btn" type="button" data-auth-mode="signup" role="tab" aria-selected="false">حساب جديد</button>
+    </div>
+    <div class="form-msg" id="authMsg" role="alert"></div>
+    <form id="authForm" novalidate>
+      <div class="field" id="authNameField" hidden>
+        <label for="authName">الاسم الظاهر</label>
+        <input id="authName" type="text" placeholder="مثال: أحمد علي" maxlength="40" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="authUser">اسم المستخدم</label>
+        <input id="authUser" type="text" placeholder="username" maxlength="20" autocomplete="username" dir="ltr" spellcheck="false" data-autofocus>
+        <span class="field-hint">من 3 إلى 20 حرفاً إنجليزياً أو رقماً (يُسمح بـ . _ -)</span>
+      </div>
+      <div class="field">
+        <label for="authPass">كلمة المرور</label>
+        <div class="input-wrap">
+          <input id="authPass" type="password" placeholder="••••••••" autocomplete="current-password" dir="ltr">
+          <button class="input-action" id="authPassToggle" type="button" aria-label="إظهار كلمة المرور"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" id="authSubmit" type="submit">تسجيل الدخول</button>
+    </form>
+    <p class="auth-foot">باستخدامك المنصة أنت توافق على المشاركة بشكل مسؤول ومحترم.</p>
   </div>
 </div>
 
-<!-- ==================== AUTH MODAL ==================== -->
-<div class="modal-bg" id="authModal">
-  <div class="modal">
+<!-- ============ CREATE POST MODAL ============ -->
+<div class="modal-bg" id="postModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
     <div class="modal-head">
-      <h2 id="authTitle">تسجيل الدخول</h2>
-      <button class="modal-close" id="authClose">&times;</button>
+      <h2 id="postTitle">إنشاء منشور</h2>
+      <button class="modal-x" id="postClose" type="button" aria-label="إغلاق"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
-    <div class="msg" id="authMsg"></div>
-    <div class="field">
-      <label>اسم المستخدم</label>
-      <input id="authUser" placeholder="أدخل اسم المستخدم" autocomplete="username">
-    </div>
-    <div class="field">
-      <label>كلمة المرور</label>
-      <input id="authPass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
-    </div>
-    <button class="btn btn-blue" id="authSubmit">دخول</button>
-    <div class="switch-line">
-      <span id="authSwitch">إنشاء حساب جديد</span>
-    </div>
-    <div style="margin-top:14px;padding:10px;background:var(--hover);border-radius:8px;font-size:12px;color:var(--text-2);text-align:center">
-      دخول سريع كأدمن: <b>admin</b> / <b>123456</b>
-    </div>
+    <div class="form-msg" id="postMsg" role="alert"></div>
+    <form id="postForm" novalidate>
+      <div class="field">
+        <label for="postText">نص المنشور</label>
+        <textarea id="postText" rows="5" maxlength="2000" placeholder="شارك فكرة، خبراً، أو تجربة..." data-autofocus></textarea>
+        <div class="field-foot"><span>يمكنك إرفاق صورة أو مقطع فيديو</span><span id="postCounter">0 / 2000</span></div>
+      </div>
+      <div class="field">
+        <label>الوسائط</label>
+        <label class="dropzone" id="dropzone" for="postFile" tabindex="0" role="button" aria-label="اختر صورة أو فيديو من جهازك">
+          <span class="dropzone__ico"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
+          <span class="dropzone__text"><strong>اختر صورة أو فيديو</strong><span>اضغط للاختيار من جهازك أو اسحب الملف هنا</span></span>
+        </label>
+        <input type="file" id="postFile" accept="image/*,video/*" hidden>
+        <div class="file-chip" id="fileName" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+          <span id="fileNameText"></span>
+          <button class="file-chip__remove" id="fileRemove" type="button" aria-label="إزالة الملف"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+        </div>
+        <div class="upload-preview" id="uploadPreview" hidden></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="postCancel" type="button">إلغاء</button>
+        <button class="btn btn-primary" id="postSubmit" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>نشر المنشور</button>
+      </div>
+    </form>
   </div>
 </div>
 
-<!-- ==================== CREATE POST MODAL ==================== -->
-<div class="modal-bg" id="postModal">
-  <div class="modal">
+<!-- ============ SETUP MODAL ============ -->
+<div class="modal-bg" id="setupModal" aria-hidden="true">
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
     <div class="modal-head">
-      <h2>إنشاء منشور</h2>
-      <button class="modal-close" id="postClose">&times;</button>
+      <div><h2 id="setupTitle">ربط قاعدة البيانات السحابية</h2><p class="modal-sub">شغّل المنصة للجميع عبر مشروع Supabase مجاني.</p></div>
+      <button class="modal-x" id="setupClose" type="button" aria-label="إغلاق"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
-    <div class="msg" id="postMsg"></div>
+    <div class="form-msg" id="setupMsg" role="alert"></div>
+    <ol class="steps-list">
+      <li><strong>أنشئ مشروعاً</strong> من <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a> ثم اختر New project.</li>
+      <li><strong>شغّل مخطط البيانات</strong> من SQL Editor: انسخ محتوى الملف <code>supabase/schema.sql</code> واضغط Run.</li>
+      <li><strong>أوقف تأكيد البريد</strong> من Authentication ← Sign In / Providers ← Email ← عطّل Confirm email.</li>
+      <li><strong>انسخ المفاتيح</strong> من Project Settings ← API: Project URL و anon public key.</li>
+    </ol>
     <div class="field">
-      <label>محتوى المنشور</label>
-      <textarea id="postText" rows="4" placeholder="بماذا تفكر؟"></textarea>
+      <label for="setupUrl">Project URL</label>
+      <input id="setupUrl" type="url" placeholder="https://xxxxx.supabase.co" dir="ltr" spellcheck="false" autocomplete="off" data-autofocus>
     </div>
     <div class="field">
-      <label>إرفاق وسائط (صورة أو فيديو)</label>
-      <input type="file" id="postFile" accept="image/*,video/*">
+      <label for="setupKey">anon public key</label>
+      <input id="setupKey" type="text" placeholder="eyJhbGciOi..." dir="ltr" spellcheck="false" autocomplete="off">
     </div>
-    <div class="upload-preview" id="uploadPreview"></div>
-    <button class="btn btn-blue" id="postSubmit" style="margin-top:14px">نشر</button>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="setupSave" type="button">حفظ واتصال</button>
+    </div>
+    <div class="custom-code" id="setupCodeWrap" hidden>
+      <div class="custom-code__head"><span>ضع هذا الكود في ملف <code>config.js</code> ليظهر لكل الزوار</span><button class="btn btn-ghost btn-sm" id="setupCopy" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>نسخ</button></div>
+      <pre class="code-box" id="setupCode"></pre>
+    </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- ============ ADMIN MODAL ============ -->
+<div class="modal-bg" id="adminModal" aria-hidden="true">
+  <div class="modal modal--xl" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-head">
+      <div><h2 id="adminTitle"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>لوحة التحكم</h2><p class="modal-sub">إدارة المحتوى ومتابعة نشاط المنصة.</p></div>
+      <button class="modal-x" id="adminClose" type="button" aria-label="إغلاق"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+      <button class="admin-tab is-active" type="button" data-atab="stats" role="tab">نظرة عامة</button>
+      <button class="admin-tab" type="button" data-atab="posts" role="tab">المنشورات</button>
+      <button class="admin-tab" type="button" data-atab="users" role="tab">الأعضاء</button>
+      <button class="admin-tab" type="button" data-atab="visits" role="tab">الزيارات</button>
+    </div>
+    <div id="adminBody"></div>
+  </div>
+</div>
 
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="modal-bg" id="confirmModal" aria-hidden="true">
+  <div class="modal modal--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="confirm-icon" id="confirmIcon"></div>
+    <h2 id="confirmTitle">تأكيد الإجراء</h2>
+    <p id="confirmText" class="confirm-text"></p>
+    <div class="modal-actions modal-actions--center">
+      <button class="btn btn-ghost" id="confirmCancel" type="button">إلغاء</button>
+      <button class="btn btn-danger" id="confirmOk" type="button">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lbClose" type="button" aria-label="إغلاق"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+  <div id="lbContent"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="store.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
