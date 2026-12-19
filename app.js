@@ -12,6 +12,7 @@
   var letterOf = MS.letterOf;
   var LocalStore = MS.LocalStore;
   var CloudStore = MS.CloudStore;
+  var ServerStore = MS.ServerStore;
 
   var Store = (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY) ? CloudStore : LocalStore;
 
@@ -209,16 +210,21 @@
 
   /* ------------------------- حالة الاتصال ------------------------- */
   function updateModeUI() {
-    var cloud = Store === CloudStore;
+    var mode = Store.mode || 'local';
+    var live = mode === 'cloud' || mode === 'server';
     var pill = $('#modePill');
     if (!pill) return;
-    pill.classList.toggle('is-live', cloud);
-    pill.title = cloud ? 'متصل بقاعدة البيانات السحابية' : 'وضع تجريبي محلي — البيانات على جهازك فقط';
-    $('#modeText').textContent = cloud ? 'متصل' : 'تجريبي';
+    pill.classList.toggle('is-live', live);
+    pill.title = mode === 'server'
+      ? 'متصل بسيرفر ميدياشير وقاعدة بيانات SQLite'
+      : (mode === 'cloud'
+        ? 'متصل بقاعدة البيانات السحابية'
+        : 'وضع تجريبي محلي — البيانات على جهازك فقط');
+    $('#modeText').textContent = mode === 'server' ? 'سيرفر' : (mode === 'cloud' ? 'متصل' : 'تجريبي');
     var note = $('#localNote');
-    if (note) note.hidden = cloud;
+    if (note) note.hidden = live;
     var aboutBtn = $('#aboutSetupBtn');
-    if (aboutBtn) aboutBtn.textContent = cloud ? 'تفاصيل الاتصال السحابي' : 'كيف يعمل الاتصال؟';
+    if (aboutBtn) aboutBtn.textContent = mode === 'server' ? 'تفاصيل السيرفر' : (mode === 'cloud' ? 'تفاصيل الاتصال السحابي' : 'كيف يعمل الاتصال؟');
   }
 
   /* ------------------------- النشاط والإشعارات ------------------------- */
@@ -514,7 +520,10 @@
 
   function viewSettings() {
     var me = Store.getUser();
-    var cloud = Store === CloudStore;
+    var mode = Store.mode || 'local';
+    var cloud = mode === 'cloud';
+    var server = mode === 'server';
+    var live = cloud || server;
     var themeOpts = [
       ['light', 'فاتح', 'واجهة مضيئة ومريحة نهاراً', 'light'],
       ['dark', 'داكن', 'ألوان هادئة للاستخدام الليلي', 'dark'],
@@ -565,13 +574,20 @@
 
     var dataCard =
       '<section class="settings-card"><div class="settings-card__head"><h2>البيانات والاتصال</h2>' +
-      '<p>' + (cloud ? 'المنصة متصلة بقاعدة بيانات سحابية، وكل الزوار يرون نفس المحتوى في الوقت نفسه.' : 'المنصة تعمل حالياً في الوضع التجريبي المحلي، والبيانات محفوظة على هذا الجهاز فقط.') + '</p></div>' +
-      '<div class="settings-row"><div><div class="settings-row__label">حالة الاتصال</div><div class="settings-row__hint">' + (cloud ? 'Supabase Cloud متصل' : 'تخزين محلي في المتصفح') + '</div></div>' +
-      '<span class="mode-pill' + (cloud ? ' is-live' : '') + '" style="margin:0"><span class="mode-pill__dot"></span>' + (cloud ? 'متصل' : 'تجريبي') + '</span></div>' +
+      '<p>' + (cloud
+        ? 'المنصة متصلة بقاعدة بيانات سحابية، وكل الزوار يرون نفس المحتوى في الوقت نفسه.'
+        : server
+          ? 'المنصة متصلة بسيرفر ميدياشير وقاعدة بيانات SQLite، والتحديثات تصل لجميع المتصلين لحظياً.'
+          : 'المنصة تعمل حالياً في الوضع التجريبي المحلي، والبيانات محفوظة على هذا الجهاز فقط.') + '</p></div>' +
+      '<div class="settings-row"><div><div class="settings-row__label">حالة الاتصال</div><div class="settings-row__hint">' +
+      (cloud ? 'Supabase Cloud متصل' : server ? 'سيرفر ميدياشير + SQLite' : 'تخزين محلي في المتصفح') + '</div></div>' +
+      '<span class="mode-pill' + (live ? ' is-live' : '') + '" style="margin:0"><span class="mode-pill__dot"></span>' +
+      (server ? 'سيرفر' : cloud ? 'متصل' : 'تجريبي') + '</span></div>' +
+      (server ? '<div class="settings-row"><div><div class="settings-row__label">عنوان السيرفر</div><div class="settings-row__hint">الواجهة والـ API من نفس المصدر</div></div><span class="settings-row__value" dir="ltr">' + esc(location.origin) + '</span></div>' : '') +
       '<div class="settings-actions">' +
-      '<button class="btn btn-ghost" id="settingsConnect" type="button">' + ic('globe') + (cloud ? ' إعدادات الاتصال' : ' ربط قاعدة البيانات') + '</button>' +
+      (server ? '' : '<button class="btn btn-ghost" id="settingsConnect" type="button">' + ic('globe') + (live ? ' إعدادات الاتصال' : ' ربط قاعدة البيانات') + '</button>') +
       '<button class="btn btn-ghost" id="settingsExport" type="button">' + ic('download') + ' تصدير نسخة من البيانات</button>' +
-      (!cloud ? '<button class="btn btn-ghost" id="settingsClear" type="button" style="color:var(--danger)">' + ic('trash') + ' مسح البيانات المحلية</button>' : '') +
+      (!live ? '<button class="btn btn-ghost" id="settingsClear" type="button" style="color:var(--danger)">' + ic('trash') + ' مسح البيانات المحلية</button>' : '') +
       '</div></section>';
 
     return '<section class="view view--settings">' +
@@ -1004,7 +1020,7 @@
     var me = Store.getUser();
     var data = {
       exported_at: new Date().toISOString(),
-      mode: Store === CloudStore ? 'cloud' : 'local',
+      mode: Store.mode || 'local',
       profile: me ? { name: me.name, username: me.username, role: me.role, bio: me.bio || '' } : null,
       posts: state.posts,
       messages: state.messages
@@ -1402,10 +1418,10 @@
       setMsg(msg, 'الملف يجب أن يكون صورة أو مقطع فيديو.', 'error');
       return;
     }
-    var cloud = Store === CloudStore;
-    var limit = cloud ? 50 : 2.2;
+    var mode = Store.mode || 'local';
+    var limit = mode === 'cloud' ? 50 : (mode === 'server' ? 15 : 2.2);
     if (file.size > limit * 1024 * 1024) {
-      setMsg(msg, 'حجم الملف أكبر من ' + limit + ' ميجابايت في ' + (cloud ? 'الوضع السحابي' : 'الوضع المحلي') + '.', 'error');
+      setMsg(msg, 'حجم الملف أكبر من ' + limit + ' ميجابايت في ' + (mode === 'cloud' ? 'الوضع السحابي' : mode === 'server' ? 'وضع السيرفر' : 'الوضع المحلي') + '.', 'error');
       return;
     }
     setMsg(msg, '', '');
@@ -1559,7 +1575,9 @@
           likes += (p.likes || []).length;
           comments += (p.comments || []).length;
         });
-        var cloud = Store === CloudStore;
+        var mode = Store.mode || 'local';
+        var cloud = mode === 'cloud';
+        var server = mode === 'server';
         var cards = [
           ['file', posts.length, 'منشور'],
           ['users', profiles.length, 'عضو'],
@@ -1574,12 +1592,14 @@
               '<strong>' + fmtNum(c[1]) + '</strong><span>' + c[2] + '</span></div>';
           }).join('') + '</div>' +
           '<div class="admin-note"><div class="admin-note__grow"><strong>وضع البيانات: ' +
-          (cloud ? 'سحابي متصل' : 'تجريبي محلي') + '</strong>' +
-          '<div class="admin-row__sub">' + (cloud
-            ? 'المحتوى مشترك بين جميع الزوار ومتزامن لحظياً.'
-            : 'البيانات محفوظة في متصفح هذا الجهاز فقط.') + '</div></div>' +
-          '<button class="btn btn-ghost btn-sm" id="adminSetupBtn" type="button">' + ic('globe') +
-          (cloud ? ' إعدادات الاتصال' : ' ربط قاعدة البيانات') + '</button></div>';
+          (server ? 'سيرفر متصل (SQLite)' : cloud ? 'سحابي متصل' : 'تجريبي محلي') + '</strong>' +
+          '<div class="admin-row__sub">' + (server
+            ? 'السيرفر وقاعدة البيانات يعملان معاً، وكل التغييرات تصل للمتصلين لحظياً.'
+            : cloud
+              ? 'المحتوى مشترك بين جميع الزوار ومتزامن لحظياً.'
+              : 'البيانات محفوظة في متصفح هذا الجهاز فقط.') + '</div></div>' +
+          (server ? '' : '<button class="btn btn-ghost btn-sm" id="adminSetupBtn" type="button">' + ic('globe') +
+            (cloud ? ' إعدادات الاتصال' : ' ربط قاعدة البيانات') + '</button>') + '</div>';
         var sb = $('#adminSetupBtn');
         if (sb) sb.addEventListener('click', adminSetupFromModal);
       });
@@ -1873,7 +1893,10 @@
     var setupOpen = $('#setupOpen');
     if (setupOpen) setupOpen.addEventListener('click', openSetup);
     var aboutSetupBtn = $('#aboutSetupBtn');
-    if (aboutSetupBtn) aboutSetupBtn.addEventListener('click', openSetup);
+    if (aboutSetupBtn) aboutSetupBtn.addEventListener('click', function () {
+      if (Store.mode === 'server') { location.hash = '#/settings'; return; }
+      openSetup();
+    });
 
     // Auth modal
     var authClose = $('#authClose');
@@ -2068,17 +2091,30 @@
     }, 1200);
   }
 
+  function probeServer() {
+    if (!ServerStore || !/^https?:$/.test(location.protocol)) return Promise.resolve(null);
+    return fetch('api/health', { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        return data && data.ok === true && data.service === 'mediashare' ? ServerStore : null;
+      })
+      .catch(function () { return null; });
+  }
+
   function start() {
     postSubmitIdle = $('#postSubmit') ? $('#postSubmit').innerHTML : 'نشر المنشور';
     initTheme();
     bindGlobalEvents();
-    Store.init().then(function () {
+    probeServer().then(function (serverStore) {
+      if (serverStore) Store = serverStore;
+      return Store.init();
+    }).then(function () {
       bindStoreCallbacks();
       bootApp();
     }).catch(function (err) {
       console.error('Store init failed', err);
-      if (Store === CloudStore) {
-        toast('تعذر الاتصال بالسحابة. تم التحويل للوضع المحلي مؤقتاً.');
+      if (Store === CloudStore || Store === ServerStore) {
+        toast('تعذر الاتصال بالخادم. تم التحويل للوضع المحلي مؤقتاً.');
         Store = LocalStore;
         Store.init().then(function () {
           bindStoreCallbacks();

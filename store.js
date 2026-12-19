@@ -700,6 +700,206 @@
     }
   };
 
+  /* ------------------------- سيرفر ميدياشير (Node + SQLite) ------------------------- */
+  var ServerStore = {
+    mode: 'server',
+    user: null,
+    _changeCb: null,
+    _authCb: null,
+    _es: null,
+    _timer: null,
+
+    init: function () {
+      var self = this;
+      var token = LS.get('ms2_token', null);
+      var ready = Promise.resolve();
+      if (token) {
+        ready = this._api('api/me').then(function (res) {
+          self.user = res.user || null;
+        }).catch(function () {
+          self.user = null;
+          LS.del('ms2_token');
+        });
+      }
+      return ready.then(function () { self._connectEvents(); });
+    },
+
+    _api: function (url, options) {
+      var opts = options || {};
+      var headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+      var token = LS.get('ms2_token', null);
+      if (token) headers.Authorization = 'Bearer ' + token;
+      opts.headers = headers;
+      opts.cache = 'no-store';
+      return fetch(url, opts).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok) throw new Error(data.error || 'تعذر تنفيذ الطلب على السيرفر.');
+          return data;
+        });
+      });
+    },
+
+    _connectEvents: function () {
+      if (this._es || typeof EventSource === 'undefined') return;
+      var self = this;
+      try {
+        this._es = new EventSource('api/events');
+        this._es.onmessage = function () { self._scheduleChange(); };
+      } catch (e) { /* ignore */ }
+    },
+
+    _scheduleChange: function () {
+      var self = this;
+      clearTimeout(this._timer);
+      this._timer = setTimeout(function () {
+        if (self._changeCb) self._changeCb();
+      }, 180);
+    },
+
+    _readFile: function (file) {
+      if (!file) return Promise.resolve(null);
+      if (file.size > 15 * 1024 * 1024) {
+        return Promise.reject(new Error('حجم الملف أكبر من 15 ميجابايت على السيرفر.'));
+      }
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function (ev) { resolve(ev.target.result); };
+        reader.onerror = function () { reject(new Error('تعذر قراءة الملف.')); };
+        reader.readAsDataURL(file);
+      });
+    },
+
+    onAuthChange: function (cb) { this._authCb = cb; },
+    onChange: function (cb) { this._changeCb = cb; },
+    getUser: function () { return this.user; },
+
+    signIn: function (username, password) {
+      var self = this;
+      return this._api('api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ username: username, password: password })
+      }).then(function (res) {
+        LS.set('ms2_token', res.token);
+        self.user = res.user;
+        if (self._authCb) self._authCb(self.user);
+        return self.user;
+      });
+    },
+
+    signUp: function (username, password, name) {
+      var self = this;
+      return this._api('api/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({ username: username, password: password, name: name })
+      }).then(function (res) {
+        LS.set('ms2_token', res.token);
+        self.user = res.user;
+        if (self._authCb) self._authCb(self.user);
+        return self.user;
+      });
+    },
+
+    signOut: function () {
+      var self = this;
+      var done = function () {
+        LS.del('ms2_token');
+        self.user = null;
+        if (self._authCb) self._authCb(null);
+      };
+      return this._api('api/auth/logout', { method: 'POST' }).then(done, done);
+    },
+
+    updateProfile: function (data) {
+      var self = this;
+      if (!this.user) return Promise.reject(new Error('سجّل الدخول أولاً.'));
+      return this._api('api/profile', {
+        method: 'PATCH',
+        body: JSON.stringify({ name: data.name, bio: data.bio })
+      }).then(function (res) {
+        self.user = res.user;
+        if (self._authCb) self._authCb(self.user);
+        self._scheduleChange();
+        return self.user;
+      });
+    },
+
+    listPosts: function () {
+      return this._api('api/posts').then(function (res) { return res.posts || []; });
+    },
+
+    createPost: function (data) {
+      var self = this;
+      if (!this.user) return Promise.reject(new Error('سجّل الدخول أولاً.'));
+      return this._readFile(data.file).then(function (dataUrl) {
+        var payload = { body: String(data.body || '').trim() };
+        if (dataUrl) payload.media = { dataUrl: dataUrl };
+        return self._api('api/posts', { method: 'POST', body: JSON.stringify(payload) });
+      }).then(function (res) {
+        self._scheduleChange();
+        return res.post;
+      });
+    },
+
+    deletePost: function (id) {
+      var self = this;
+      return this._api('api/posts/' + encodeURIComponent(id), { method: 'DELETE' }).then(function () {
+        self._scheduleChange();
+      });
+    },
+
+    toggleLike: function (postId) {
+      var self = this;
+      return this._api('api/posts/' + encodeURIComponent(postId) + '/like', { method: 'POST' }).then(function () {
+        self._scheduleChange();
+      });
+    },
+
+    addComment: function (postId, body) {
+      var self = this;
+      return this._api('api/posts/' + encodeURIComponent(postId) + '/comments', {
+        method: 'POST',
+        body: JSON.stringify({ body: body })
+      }).then(function () { self._scheduleChange(); });
+    },
+
+    deleteComment: function (postId, commentId) {
+      var self = this;
+      return this._api('api/comments/' + encodeURIComponent(commentId), { method: 'DELETE' })
+        .then(function () { self._scheduleChange(); });
+    },
+
+    listMessages: function () {
+      return this._api('api/messages').then(function (res) { return res.messages || []; });
+    },
+
+    sendMessage: function (body) {
+      var self = this;
+      return this._api('api/messages', {
+        method: 'POST',
+        body: JSON.stringify({ body: body })
+      }).then(function () { self._scheduleChange(); });
+    },
+
+    listProfiles: function () {
+      return this._api('api/profiles').then(function (res) { return res.profiles || []; });
+    },
+
+    recordVisit: function () {
+      return this._api('api/visits', {
+        method: 'POST',
+        body: JSON.stringify({
+          page: 'feed',
+          userAgent: String(navigator.userAgent || '').slice(0, 200),
+          referrer: String(document.referrer || '').slice(0, 200)
+        })
+      }).catch(function () {});
+    },
+
+    listVisits: function () {
+      return this._api('api/admin/visits').then(function (res) { return res.visits || []; });
+    }
+  };
+
   window.MS = {
     LS: LS,
     CFG: CFG,
@@ -707,6 +907,7 @@
     esc: esc,
     letterOf: letterOf,
     LocalStore: LocalStore,
-    CloudStore: CloudStore
+    CloudStore: CloudStore,
+    ServerStore: ServerStore
   };
 })();
